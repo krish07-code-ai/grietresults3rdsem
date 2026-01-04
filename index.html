@@ -145,76 +145,137 @@ const branchName =
 "Computer Science and Engineering (Artificial Intelligence and Machine Learning)";
 
 const results = {
-  "24241a66fd": { name:"KARRA LAXMAN", sgpa:"8.8",
+  "24241a66fd": {
+    name:"KARRA LAXMAN",
+    sgpa:"8.8",
     subjects:{
-      "Discrete Maths":8,"Java Programming":7,"Engineering Economics":8,
-      "Software Engineering":9,"Database Management System":8,
-      "DBMS Lab":10,"Java Programming Lab":9,
-      "Scripting Language Lab":9,"Environmental Science":10,
+      "Discrete Maths":8,
+      "Java Programming":7,
+      "Engineering Economics":8,
+      "Software Engineering":9,
+      "Database Management System":8,
+      "DBMS Lab":10,
+      "Java Programming Lab":9,
+      "Scripting Language Lab":9,
+      "Environmental Science":10,
       "Value Added Course":9
-    }},
-  "24241a66f9": { name:"GANGAVARAM PHANI SAKETH", sgpa:"8.6",
+    }
+  },
+
+  "24241a66f9": {
+    name:"GANGAVARAM PHANI SAKETH",
+    sgpa:"8.6",
     subjects:{
-      "Discrete Maths":8,"Java Programming":7,"Engineering Economics":8,
-      "Software Engineering":8,"Database Management System":8,
-      "DBMS Lab":9,"Java Programming Lab":9,
-      "Scripting Language Lab":9,"Environmental Science":9,
+      "Discrete Maths":8,
+      "Java Programming":7,
+      "Engineering Economics":8,
+      "Software Engineering":8,
+      "Database Management System":8,
+      "DBMS Lab":9,
+      "Java Programming Lab":9,
+      "Scripting Language Lab":9,
+      "Environmental Science":9,
       "Value Added Course":9
-    }},
-  "24241a66es": { name:"ALAMURU SAI SATHVIK", sgpa:"9.2",
+    }
+  },
+
+  "24241a66es": {
+    name:"ALAMURU SAI SATHVIK",
+    sgpa:"9.2",
     subjects:{
-      "Discrete Maths":8,"Java Programming":9,"Engineering Economics":8,
-      "Software Engineering":10,"Database Management System":8,
-      "DBMS Lab":10,"Java Programming Lab":10,
-      "Scripting Language Lab":9,"Environmental Science":10,
+      "Discrete Maths":8,
+      "Java Programming":9,
+      "Engineering Economics":8,
+      "Software Engineering":10,
+      "Database Management System":8,
+      "DBMS Lab":10,
+      "Java Programming Lab":10,
+      "Scripting Language Lab":9,
+      "Environmental Science":10,
       "Value Added Course":9
-    }},
-  "24241a66ga": { name:"UDAY KIRAN REDDY", sgpa:"8.4",
+    }
+  },
+
+  "24241a66ga": {
+    name:"UDAY KIRAN REDDY",
+    sgpa:"8.4",
     subjects:{
-      "Discrete Maths":8,"Java Programming":8,"Engineering Economics":8,
-      "Software Engineering":8,"Database Management System":8,
-      "DBMS Lab":10,"Java Programming Lab":9,
-      "Scripting Language Lab":8,"Environmental Science":8,
+      "Discrete Maths":8,
+      "Java Programming":8,
+      "Engineering Economics":8,
+      "Software Engineering":8,
+      "Database Management System":8,
+      "DBMS Lab":10,
+      "Java Programming Lab":9,
+      "Scripting Language Lab":8,
+      "Environmental Science":8,
       "Value Added Course":8
-    }},
-  "24241a66gb": { name:"V BHANU PRAKASH ACHARY", sgpa:"9.2",
+    }
+  },
+
+  "24241a66gb": {
+    name:"V BHANU PRAKASH ACHARY",
+    sgpa:"9.2",
     subjects:{
-      "Discrete Maths":9,"Java Programming":10,"Engineering Economics":8,
-      "Software Engineering":9,"Database Management System":10,
-      "DBMS Lab":10,"Java Programming Lab":9,
-      "Scripting Language Lab":9,"Environmental Science":10,
+      "Discrete Maths":9,
+      "Java Programming":10,
+      "Engineering Economics":8,
+      "Software Engineering":9,
+      "Database Management System":10,
+      "DBMS Lab":10,
+      "Java Programming Lab":9,
+      "Scripting Language Lab":9,
+      "Environmental Science":10,
       "Value Added Course":9
-    }},
-  "24241a66ge": { name:"VEERAMALLU SAI AKSHITH", sgpa:"8.4",
+    }
+  },
+
+  "24241a66ge": {
+    name:"VEERAMALLU SAI AKSHITH",
+    sgpa:"8.4",
     subjects:{
-      "Discrete Maths":8,"Java Programming":7,"Engineering Economics":8,
-      "Software Engineering":9,"Database Management System":8,
-      "DBMS Lab":8,"Java Programming Lab":8,
-      "Scripting Language Lab":8,"Environmental Science":8,
+      "Discrete Maths":8,
+      "Java Programming":7,
+      "Engineering Economics":8,
+      "Software Engineering":9,
+      "Database Management System":8,
+      "DBMS Lab":8,
+      "Java Programming Lab":8,
+      "Scripting Language Lab":8,
+      "Environmental Science":8,
       "Value Added Course":8
-    }}
+    }
+  }
 };
 
-function getResult(){
-  const roll = rollInput.value.toLowerCase();
-  if(!results[roll]){
-    error.innerText="Result not found";
+function getResult() {
+  const rollInput = document.getElementById("rollInput").value.toLowerCase();
+  const error = document.getElementById("error");
+
+  if (!results[rollInput]) {
+    error.innerText = "Result not found";
     return;
   }
 
-  inputPage.style.display="none";
-  resultPage.classList.remove("hidden");
+  document.getElementById("inputPage").style.display = "none";
+  document.getElementById("resultPage").classList.remove("hidden");
 
-  name.innerText = results[roll].name;
-  document.getElementById("roll").innerText = roll.toUpperCase();
-  branch.innerText = branchName;
-  sgpa.innerText = results[roll].sgpa;
+  document.getElementById("name").innerText = results[rollInput].name;
+  document.getElementById("roll").innerText = rollInput.toUpperCase();
+  document.getElementById("branch").innerText = branchName;
+  document.getElementById("sgpa").innerText = results[rollInput].sgpa;
 
-  let i=1;
-  subjectsTable.innerHTML="";
-  for(let s in results[roll].subjects){
-    subjectsTable.innerHTML +=
-      `<tr><td>${i++}</td><td style="text-align:left">${s}</td><td>${results[roll].subjects[s]}</td></tr>`;
+  const table = document.getElementById("subjectsTable");
+  table.innerHTML = "";
+
+  let i = 1;
+  for (let subject in results[rollInput].subjects) {
+    table.innerHTML += `
+      <tr>
+        <td>${i++}</td>
+        <td style="text-align:left">${subject}</td>
+        <td>${results[rollInput].subjects[subject]}</td>
+      </tr>`;
   }
 }
 </script>
